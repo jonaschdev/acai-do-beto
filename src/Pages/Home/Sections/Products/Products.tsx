@@ -1,8 +1,16 @@
+import { Key } from "lucide-react";
+import { products } from "./Products";
 
 
 
 export function Products() {
+
+    const classicos = products.filter((item) => item.category === "classicos");
+    const especiais = products.filter((item) => item.category === "especiais");
+
+
     return (
+
         <section id="Produtos" className="bg-[#F6EEF9] font-oswald">
             <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
 
@@ -56,6 +64,35 @@ export function Products() {
                         </div>
                     </li>
                 </ol>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch pt-12 md:pt-16 pb-6 md:pb-8">
+                    {classicos.map((item) => (
+                        <article
+                            key={item.id}
+                            className="bg-white rounded-2xl shadow-sm border-b-4 border-[#FED31D] flex overflow-hidden min-h-[160px] justify-stretch p-0 h-full"
+                        >
+                            {/* conteúdo da esquerda */}
+                            <div
+                                className="bg-white p-6 flex flex-col justify-between h-full items-baseline"
+                            >
+                                <h3 className="font-oswald font-bold text-[#2E0840] text-2xl">
+                                    {item.name}
+                                </h3>
+                                <p>
+                                    {item.description}
+                                </p>
+                                <button className="mt-4 self-start bg-[#FED31D] hover:bg-[#eab308] text-[#2E0840] font-bold text-sm py-2 px-4 rounded-full transition-colors cursor-pointer whitespace-nowrap">
+                                    Adicionar por {item.price}
+                                </button>
+                            </div>
+
+                            {/* Conteúdo da Direita (imagem) */}
+                            <div className="w-36 sm:w-44 md:w-48 shrink-0">
+                                <img src={item.image} alt={item.name} className="w-full h-full object-cover"/>
+                            </div>
+                        </article>
+                        ))}
+                </div>
             </div>
         </section>
     )
